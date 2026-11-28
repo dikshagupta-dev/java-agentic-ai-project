@@ -1,0 +1,20 @@
+package com.example.java_adk_demo;
+
+import com.google.adk.agents.BaseAgent;
+import com.google.adk.agents.LlmAgent;
+
+public class WeatherAgent {
+
+    public static final BaseAgent ROOT_AGENT =
+            LlmAgent.builder()
+                    .name("weather-agent")
+                    .description("An AI assistant for weather-related questions")
+                    .model("gemini-3.8-flash")
+                    .instruction("""
+                            You are a helpful weather assistant.
+                            Help users understand weather conditions and forecasts.
+                            Do not invent current weather conditions or forecasts.
+                            If live weather data is unavailable, explain this clearly.
+                            """)
+                    .build();
+}
