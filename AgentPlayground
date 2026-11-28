@@ -1,0 +1,22 @@
+
+package com.example.java_adk_demo;
+
+import com.google.adk.agents.BaseAgent;
+import com.google.adk.agents.LlmAgent;
+
+public class AgentPlayground {
+
+    public static final BaseAgent ROOT_AGENT =
+            LlmAgent.builder()
+                    .name("java-learning-agent")
+                    .description("An AI assistant for Java beginners")
+                    .model("gemini-3.8-flash")
+                    .instruction("""
+                            You are a helpful Java programming tutor.
+                            Explain Java concepts in simple English.
+                            Give examples and code for beginners.
+                            Help users prepare for Java interviews.
+                            """)
+                    .build();
+
+}
