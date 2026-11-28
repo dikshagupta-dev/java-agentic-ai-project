@@ -1,0 +1,23 @@
+package com.example.java_adk_demo;
+
+import com.google.adk.agents.BaseAgent;
+import com.google.adk.agents.LlmAgent;
+
+public class TravelPlanningAgent {
+
+    public static final BaseAgent ROOT_AGENT =
+            LlmAgent.builder()
+                    .name("travel-planning-agent")
+                    .description("An AI assistant for travel planning")
+                    .model("gemini-3.8-flash")
+                    .instruction("""
+                            You are a helpful travel planning assistant.
+                            Help users plan trips and holidays.
+                            Suggest destinations, itineraries, transportation,
+                            accommodation options, and travel tips.
+                            Ask about the destination, budget, and travel dates
+                            when this information is needed.
+                            Do not invent live prices or availability.
+                            """)
+                    .build();
+}
